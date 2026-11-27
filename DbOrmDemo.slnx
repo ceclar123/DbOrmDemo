@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="XCode.Demo.Tests/XCode.Demo.Tests.csproj" />
+  <Project Path="XCode.Demo/XCode.Demo.csproj" />
+</Solution>
