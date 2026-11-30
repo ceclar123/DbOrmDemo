@@ -1,16 +1,30 @@
 using System.Text.Json;
+using Microsoft.Extensions.Configuration;
 using XCode.Demo.Entity;
 using XCode.Demo.Service;
 using XCode;
 using XCode.DataAccessLayer;
+using NewLife.Log;
 
 namespace XCode.Demo;
 
 internal static class Program
 {
-    private static readonly StudentService StudentService = new();
+    private static readonly StudentService _studentService = new();
 
     private static void Main(string[] args)
+    {
+        try
+        {
+            Run();
+        }
+        finally
+        {
+
+        }
+    }
+
+    private static void Run()
     {
         var connectionString = Environment.GetEnvironmentVariable("SCHOOL_DB_CONNECTION") ?? ReadConnectionString();
         if (string.IsNullOrWhiteSpace(connectionString))
@@ -52,7 +66,7 @@ internal static class Program
 
     private static void ListStudents()
     {
-        foreach (var student in StudentService.GetAll())
+        foreach (var student in _studentService.GetAll())
         {
             Console.WriteLine($"{student.ID}: {student.StudentNo}, {student.StudentName}, {student.Gender}, {student.Birthday:yyyy-MM-dd}, {student.ClassName}");
         }
@@ -60,7 +74,7 @@ internal static class Program
 
     private static void AddStudent()
     {
-        var student = StudentService.Create(
+        var student = _studentService.Create(
             ReadRequired("学号"),
             ReadRequired("姓名"),
             ReadRequired("性别"),
@@ -74,7 +88,7 @@ internal static class Program
         var student = FindStudent();
         if (student is null) return;
 
-        StudentService.Update(
+        _studentService.Update(
             student,
             ReadRequired("姓名"),
             ReadRequired("性别"),
@@ -88,7 +102,7 @@ internal static class Program
         var student = FindStudent();
         if (student is null) return;
 
-        StudentService.Delete(student);
+        _studentService.Delete(student);
         Console.WriteLine("删除成功。");
     }
 
@@ -101,7 +115,7 @@ internal static class Program
             return null;
         }
 
-        var student = StudentService.GetById(id);
+        var student = _studentService.GetById(id);
         if (student is null) Console.WriteLine("未找到学生。");
         return student;
     }

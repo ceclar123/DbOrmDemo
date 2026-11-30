@@ -119,3 +119,7 @@ dotnet run --project .\XCode.Demo\XCode.Demo.csproj
 - `0`：退出
 
 `student_no`、`teacher_no`、`course_no` 和学生课程组合的唯一约束由数据库保证。实体类分别为 `Student.cs`、`Teacher.cs`、`Course.cs` 和 `Score.cs`，XCode 连接名为 `school`。数据库连接配置位于 `appsettings.json`。
+
+## 4. 查看日志
+
+程序已引入 Serilog，日志会同时输出到控制台和 `logs/app-yyyyMMdd.log` 文件。`appsettings.json` 中已将 `XCode` 和 `NewLife` 日志类别设置为 `Debug`，因此运行 CRUD 操作时可以在控制台或日志文件中查看 XCode 数据访问层输出的 SQL；如需调整日志量，修改 `Serilog:MinimumLevel` 或对应的 `Override` 即可。
