@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using NewLife;
 using XCode;
 using XCode.DataAccessLayer;
 
@@ -51,4 +52,33 @@ public partial class Course : Entity<Course>
     [DataObjectField(false, false, true, 4)]
     [BindColumn("credit", "学分", "decimal", Precision = 4, Scale = 1)]
     public decimal Credit { get => _credit; set { if (_credit != value) { _credit = value; OnPropertyChanged(nameof(Credit)); } } }
+
+    public override object? this[string name]
+    {
+        get => name switch
+        {
+            nameof(ID) => _id,
+            nameof(GmtCreate) => _gmtCreate,
+            nameof(GmtModified) => _gmtModified,
+            nameof(CourseNo) => _courseNo,
+            nameof(CourseName) => _courseName,
+            nameof(TeacherID) => _teacherId,
+            nameof(Credit) => _credit,
+            _ => base[name]
+        };
+        set
+        {
+            switch (name)
+            {
+                case nameof(ID): _id = value.ToLong(); break;
+                case nameof(GmtCreate): _gmtCreate = value.ToDateTime(); break;
+                case nameof(GmtModified): _gmtModified = value.ToDateTime(); break;
+                case nameof(CourseNo): _courseNo = value as string ?? ""; break;
+                case nameof(CourseName): _courseName = value as string ?? ""; break;
+                case nameof(TeacherID): _teacherId = value is null or DBNull ? null : value.ToLong(); break;
+                case nameof(Credit): _credit = value.ToDecimal(); break;
+                default: base[name] = value; break;
+            }
+        }
+    }
 }

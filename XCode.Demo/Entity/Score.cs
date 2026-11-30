@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using NewLife;
 using XCode;
 using XCode.DataAccessLayer;
 
@@ -51,4 +52,33 @@ public partial class Score : Entity<Score>
     [DataObjectField(false, false, false, 0)]
     [BindColumn("exam_date", "考试日期", "date")]
     public DateTime? ExamDate { get => _examDate; set { if (_examDate != value) { _examDate = value; OnPropertyChanged(nameof(ExamDate)); } } }
+
+    public override object? this[string name]
+    {
+        get => name switch
+        {
+            nameof(ID) => _id,
+            nameof(GmtCreate) => _gmtCreate,
+            nameof(GmtModified) => _gmtModified,
+            nameof(StudentID) => _studentId,
+            nameof(CourseID) => _courseId,
+            nameof(ScoreValue) => _score,
+            nameof(ExamDate) => _examDate,
+            _ => base[name]
+        };
+        set
+        {
+            switch (name)
+            {
+                case nameof(ID): _id = value.ToLong(); break;
+                case nameof(GmtCreate): _gmtCreate = value.ToDateTime(); break;
+                case nameof(GmtModified): _gmtModified = value.ToDateTime(); break;
+                case nameof(StudentID): _studentId = value.ToLong(); break;
+                case nameof(CourseID): _courseId = value.ToLong(); break;
+                case nameof(ScoreValue): _score = value is null or DBNull ? null : value.ToDecimal(); break;
+                case nameof(ExamDate): _examDate = value is null or DBNull ? null : value.ToDateTime(); break;
+                default: base[name] = value; break;
+            }
+        }
+    }
 }

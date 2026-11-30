@@ -36,7 +36,7 @@ public sealed class ScoreStatisticsService
             FROM score sc
             INNER JOIN student s ON s.id = sc.student_id
             INNER JOIN course c ON c.id = sc.course_id
-            LEFT JOIN teacher t ON t.id = c.teacher_id
+            INNER JOIN teacher t ON t.id = c.teacher_id
             WHERE {whereClause}
             ORDER BY s.id, c.id
             """;

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using NewLife;
 using XCode;
 using XCode.DataAccessLayer;
 
@@ -57,4 +58,35 @@ public partial class Student : Entity<Student>
     [DataObjectField(false, false, true, 50)]
     [BindColumn("class_name", "班级", "varchar")]
     public string ClassName { get => _className; set { if (_className != value) { _className = value; OnPropertyChanged(nameof(ClassName)); } } }
+
+    public override object? this[string name]
+    {
+        get => name switch
+        {
+            nameof(ID) => _id,
+            nameof(GmtCreate) => _gmtCreate,
+            nameof(GmtModified) => _gmtModified,
+            nameof(StudentNo) => _studentNo,
+            nameof(StudentName) => _studentName,
+            nameof(Gender) => _gender,
+            nameof(Birthday) => _birthday,
+            nameof(ClassName) => _className,
+            _ => base[name]
+        };
+        set
+        {
+            switch (name)
+            {
+                case nameof(ID): _id = value.ToLong(); break;
+                case nameof(GmtCreate): _gmtCreate = value.ToDateTime(); break;
+                case nameof(GmtModified): _gmtModified = value.ToDateTime(); break;
+                case nameof(StudentNo): _studentNo = value as string ?? ""; break;
+                case nameof(StudentName): _studentName = value as string ?? ""; break;
+                case nameof(Gender): _gender = value as string ?? ""; break;
+                case nameof(Birthday): _birthday = value is null or DBNull ? null : value.ToDateTime(); break;
+                case nameof(ClassName): _className = value as string ?? ""; break;
+                default: base[name] = value; break;
+            }
+        }
+    }
 }
